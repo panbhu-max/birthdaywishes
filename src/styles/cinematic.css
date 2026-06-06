@@ -1,0 +1,226 @@
+/* ============================================================
+   cinematic.css — Manifested: Panbhu & Ranjitha
+   All custom utility classes referenced in chapter components
+   ============================================================ */
+
+/* ── Story progress bar ── */
+.story-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #C9A96E, #B76E79, #C9A96E);
+  z-index: 100;
+  transition: width 0.2s ease;
+  box-shadow: 0 0 8px rgba(201, 169, 110, 0.6);
+}
+
+/* ── Chapter section base ── */
+.chapter-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Typography ── */
+.font-cinematic,
+.font-elegant {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.chapter-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(201, 169, 110, 0.6);
+}
+
+.cinematic-divider {
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C9A96E, transparent);
+  margin: 0 auto;
+}
+
+/* ── Glow effects ── */
+.glow-gold {
+  text-shadow: 0 0 20px rgba(201, 169, 110, 0.8),
+               0 0 40px rgba(201, 169, 110, 0.4);
+}
+
+.glow-rose {
+  text-shadow: 0 0 20px rgba(183, 110, 121, 0.8),
+               0 0 40px rgba(183, 110, 121, 0.4);
+}
+
+.glow-white {
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+}
+
+/* ── Glass card ── */
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-gold {
+  background: rgba(201, 169, 110, 0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 169, 110, 0.15);
+}
+
+/* ── Gradient text ── */
+.gradient-text {
+  background: linear-gradient(135deg, #C9A96E, #B76E79);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Particle canvas ── */
+.particle-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ── Audio button ── */
+.audio-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 169, 110, 0.4);
+  background: rgba(5, 8, 16, 0.7);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.audio-btn:hover {
+  border-color: rgba(201, 169, 110, 0.8);
+  background: rgba(201, 169, 110, 0.1);
+}
+
+/* ── Polaroid card ── */
+.polaroid {
+  background: #f5f0e8;
+  padding: 12px 12px 32px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  transform-origin: center center;
+}
+
+/* ── Rain drops ── */
+.rain-drop {
+  position: absolute;
+  width: 1px;
+  background: linear-gradient(transparent, rgba(100, 150, 255, 0.4));
+  animation: rain linear infinite;
+  pointer-events: none;
+}
+
+/* ── Timeline dot ── */
+.timeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #C9A96E;
+  box-shadow: 0 0 12px rgba(201, 169, 110, 0.6);
+  flex-shrink: 0;
+}
+
+/* ── Star ── */
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  animation: twinkle ease-in-out infinite;
+}
+
+/* ── Constellation line ── */
+.constellation-line {
+  stroke: rgba(201, 169, 110, 0.3);
+  stroke-width: 1;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: draw-path 2s ease forwards;
+}
+
+@keyframes draw-path {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ── Keyframes referenced in Chapter components ── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes pulseSlow {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.05); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1);   }
+  50%      { opacity: 1;   transform: scale(1.3); }
+}
+
+@keyframes rain {
+  0%   { transform: translateY(-20px); opacity: 0;   }
+  10%  { opacity: 0.7; }
+  100% { transform: translateY(110vh); opacity: 0;   }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px)   rotate(-3deg); }
+  50%      { transform: translateY(-20px) rotate(3deg);  }
+}
+
+@keyframes glow {
+  0%, 100% { text-shadow: 0 0 10px rgba(201,169,110,0.5); }
+  50%      { text-shadow: 0 0 30px rgba(201,169,110,1), 0 0 60px rgba(201,169,110,0.4); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1);    }
+  14%      { transform: scale(1.3);  }
+  28%      { transform: scale(1);    }
+  42%      { transform: scale(1.2);  }
+  70%      { transform: scale(1);    }
+}
+
+@keyframes messageSlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes trainMove {
+  0%   { left: -10%; }
+  100% { left: 110%; }
+}
